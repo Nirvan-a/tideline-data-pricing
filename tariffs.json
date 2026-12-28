@@ -1,0 +1,10 @@
+{
+  "version": "1.0",
+  "currency": "CNY",
+  "billing": {"annualBaseDiscountPercent": 20, "overageBlockCalls": 1000, "maxCalls": 10000000, "refreshOptionsMinutes": [60, 10, 1]},
+  "plans": [
+    {"id": "shore", "name": "近岸", "tagline": "基础海况 · 小团队", "refreshMinutes": 60, "baseCents": 9900, "includedCalls": 12000, "overageBlockCents": 320, "order": 0},
+    {"id": "bay", "name": "海湾", "tagline": "运营应用 · 多站点", "refreshMinutes": 10, "baseCents": 24900, "includedCalls": 100000, "overageBlockCents": 96, "order": 1},
+    {"id": "ocean", "name": "远洋", "tagline": "高频监测 · 实时业务", "refreshMinutes": 1, "baseCents": 69900, "includedCalls": 500000, "overageBlockCents": 60, "order": 2}
+  ]
+}

@@ -1,0 +1,26 @@
+Command: CHROMIUM_BIN=/tmp/chromium python -u tests/test_e2e.py
+Python 3.12.16 OS Linux-6.18.64-x86_64-with-glibc2.41 Chromium 158.0.8127.0
+PASS F01
+PASS V01
+PASS V02
+PASS V05
+PASS Q02
+PASS F02
+Q02 boundary: 58000 -> ¥246.20; 58001 -> ¥249.00
+PASS F03
+PASS F04
+PASS V03
+PASS Q03
+Q03 350000/month: 海湾 · 10 分钟更新 ¥249.00 ¥240.00 ¥489.00
+PASS Q04
+Q04 350000/year: ¥2,390.40 ¥2,880.00 ¥5,270.40
+PASS F05
+PASS V04
+PASS F06
+PASS F08
+PASS F09
+PASS F07
+PASS Q01
+PASS Q05
+PASS C01
+PASS 20/20 rubric conditions; 72 independent tariff combinations verified; 0 external HTTP requests; 0 page errors.

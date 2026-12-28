@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><title>潮汐线 · 海况 API 费用试算</title>
+<style>
+:root{--ink:#17333e;--muted:#56717a;--teal:#086b60;--accent:#b6f5df;--navy:#10343f;--paper:#fff;--bg:#eef4f5;--line:#cedee0;--warn:#9e342b;--shadow:0 8px 22px #1239440d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.62 -apple-system,BlinkMacSystemFont,"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Arial,sans-serif;color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #126aaf;outline-offset:3px}header{color:white;background:radial-gradient(ellipse at 82% 0%,#236b74 0,transparent 44%),linear-gradient(110deg,#092936,#144653);overflow:hidden}
+.wrap{max-width:1180px;margin:auto;padding:0 28px}.mast{display:flex;align-items:center;justify-content:space-between;padding:21px 0 12px}.brand{display:flex;align-items:center;gap:11px;font-weight:750;letter-spacing:.08em}.brand small{font-size:12px;font-weight:500;letter-spacing:.14em;color:#b1d8d8}.badge{font-size:12px;padding:5px 12px;border:1px solid #9bd9d488;border-radius:99px;color:#d7f4f0}.hero{display:flex;align-items:center;justify-content:space-between;padding:16px 0 32px;gap:24px}.hero h1{font-size:clamp(29px,4vw,43px);margin:5px 0;letter-spacing:-.04em;line-height:1.2}.hero p{color:#c4e2e5;max-width:660px;margin:12px 0 0}.hero-art{width:220px;height:120px;flex-shrink:0}
+main.wrap{padding-top:24px;padding-bottom:32px}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.36fr);gap:20px;align-items:stretch}.panel{border:1px solid var(--line);border-radius:18px;background:var(--paper);padding:25px;box-shadow:var(--shadow);min-width:0}.eyebrow{font-size:12px;letter-spacing:.115em;text-transform:uppercase;font-weight:800;color:var(--teal);margin-bottom:6px}.panel h2,.section-header h2{margin:0 0 5px;font-size:23px;letter-spacing:-.02em;line-height:1.3}.sub{color:var(--muted);font-size:13px;margin:5px 0 18px}.field{margin:18px 0}.field>label,.fieldset-title{font-weight:700;display:block;margin-bottom:7px}.input-row{display:flex;align-items:stretch;border:1px solid #9cb7ba;border-radius:10px;overflow:hidden;background:#f7fafb}.input-row:focus-within{outline:3px solid #126aaf;outline-offset:2px}.input-row input{width:100%;min-width:0;padding:11px 12px;border:none;background:transparent;font-size:19px;font-variant-numeric:tabular-nums;font-weight:700;outline:none}.input-unit{padding:12px;color:var(--muted);white-space:nowrap}.range{width:100%;accent-color:var(--teal);margin:13px 0 0}.range-labels{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.helper{font-size:12px;color:var(--muted);margin:4px 0}.error{color:var(--warn);font-weight:650;margin:5px 0 0}fieldset{border:0;margin:16px 0;padding:0;min-width:0}legend{padding:0;font-weight:700;margin-bottom:8px}.options{display:flex;gap:8px;flex-wrap:wrap}.option{flex:1;min-width:60px;position:relative}.option input{position:absolute;opacity:0;left:8px;top:9px;width:14px;height:14px}.option span{display:block;text-align:center;padding:9px 6px;background:#f3f7f7;border:1px solid var(--line);border-radius:9px;color:var(--ink);font-weight:600}.option input:checked+span{color:#074e45;border-color:var(--teal);background:#e0f6ef;box-shadow:inset 0 0 0 1px var(--teal)}.option input:focus-visible+span{outline:3px solid #126aaf;outline-offset:2px}.text-button{background:transparent;border:0;color:var(--teal);padding:6px 0;font-weight:700;text-decoration:underline}.result{background:linear-gradient(140deg,#f3fffa,#fff 63%);border-color:#a6d7ce}.result-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.pill{color:#095a4f;background:#ccefe3;border-radius:999px;font-size:12px;font-weight:750;padding:5px 11px;white-space:nowrap}.pill.off{color:#57696e;background:#e9edef}.pricevalue{font-size:clamp(30px,5vw,49px);font-weight:800;line-height:1.18;letter-spacing:-.045em;overflow-wrap:anywhere;margin:19px 0 4px;font-variant-numeric:tabular-nums}.priceunit{font-size:13px;color:var(--muted)}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}.metric{padding:11px 12px;border:1px solid #dce8e5;background:#fff;border-radius:10px;min-width:0}.metric span{display:block;color:var(--muted);font-size:12px}.metric strong{display:block;font-size:18px;margin-top:3px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.metric.wide{grid-column:1/-1}.metric.wide strong{font-size:15px}.actions{display:flex;gap:10px;margin-top:19px;flex-wrap:wrap}.btn{padding:10px 16px;border:1px solid var(--teal);border-radius:10px;font-weight:700;color:#fff;background:var(--teal)}.btn.secondary{background:white;color:var(--teal)}.notice{padding:10px 13px;border-radius:10px;color:#345760;background:#eaf3f3;margin:14px 0 0;font-size:12px}.section-header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:28px 0 12px}.section-header p{font-size:13px;color:var(--muted);margin:3px 0}.grid-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.plan{position:relative;padding:19px;border:1px solid var(--line);border-radius:15px;background:white;box-shadow:var(--shadow);min-width:0}.plan.recommended{border:2px solid var(--teal);padding:18px}.plan.off{background:#f8fafa;border-style:dashed}.plan-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.plan h3{font-size:21px;margin:0}.plan .sub{margin:5px 0 13px}.plan-price{font-size:29px;font-variant-numeric:tabular-nums;letter-spacing:-.045em;font-weight:800;line-height:1.2;overflow-wrap:anywhere}.plan-label{color:var(--muted);font-size:12px;margin-bottom:12px}.plan dl{margin:14px 0 0;font-size:13px}.plan dl div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #e4eeee;padding:7px 0}.plan dt{color:var(--muted);flex-shrink:1}.plan dd{margin:0;font-weight:650;text-align:right;overflow-wrap:anywhere}.plan-note{font-size:12px;color:var(--muted);margin:10px 0 0}.empty-state{padding:16px 0;color:var(--muted);min-height:150px}.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px 0;color:#536f75;font-size:12px}.foot strong{color:var(--ink)}[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:780px){.wrap{padding:0 17px}.hero-art{display:none}.hero{padding:12px 0 26px}.mast{padding-top:15px}.grid,.grid-cards{grid-template-columns:1fr}.panel{padding:19px}.grid{gap:14px}.section-header{margin:23px 0 12px}.plan-price{font-size:26px}.mast .badge{max-width:105px;text-align:center}.brand small{display:none}}
+@media(max-width:370px){.wrap{padding:0 12px}.panel{padding:15px}.metrics{grid-template-columns:1fr}.hero h1{font-size:27px}.actions{flex-direction:column}.actions .btn{width:100%}}
+@media print{body{background:white;color:black;font-size:12px}header{color:#12333e;background:none}.hero p{color:#345760}.hero-art,.badge,.controls,.actions,.text-button,.foot{display:none!important}main.wrap{padding:0;max-width:none}.wrap{padding:0}.hero{padding:0 0 12px}.mast{padding:8px 0}.brand small{color:#56717a}.grid{display:block}.panel,.plan{box-shadow:none;break-inside:avoid}.grid-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.plan{padding:10px}.plan.recommended{padding:9px}.plan-price{font-size:20px}.result{background:white}.pricevalue{font-size:30px}.section-header{margin:14px 0 6px}.notice{background:none;border:1px solid #aaa}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="mast"><div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" fill="#b6f5df" rx="10"/><path d="M5 19c4-6 8-6 13 0s9 6 13 0M5 24c4-5 8-5 13 0s9 5 13 0" stroke="#0a675d" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="24" cy="10" r="3" fill="#0a675d"/></svg>潮汐线 <small>TIDELINE DATA</small></div><span class="badge">模拟报价 · CNY</span></div><div class="hero"><div><div style="color:#b6f5df;font-size:12px;font-weight:700;letter-spacing:.15em">MARINE DATA / PLAN SELECTOR</div><h1>海况数据，按需付费。</h1><p>按预计月调用量与数据更新时间选择套餐，比较同一计费周期下的预计总支出。无需注册或联网。</p></div><svg class="hero-art" viewBox="0 0 220 120" aria-hidden="true"><g stroke="#7ed2ca" fill="none" opacity=".68"><path d="M0 70Q30 25 60 70T120 70T180 70T240 70"/><path d="M0 85Q30 40 60 85T120 85T180 85T240 85"/><path d="M0 100Q30 55 60 100T120 100T180 100T240 100"/></g><path d="M20 58L62 48L100 60L144 23L190 34" fill="none" stroke="#c4f8de" stroke-width="3" stroke-linecap="round"/><g fill="#c4f8de"><circle cx="20" cy="58" r="3"/><circle cx="62" cy="48" r="3"/><circle cx="100" cy="60" r="3"/><circle cx="144" cy="23" r="3"/><circle cx="190" cy="34" r="3"/></g></svg></div></div></header>
+<main class="wrap">
+<div class="grid">
+<section class="panel controls" aria-labelledby="controls-title"><div class="eyebrow">01 / CONFIGURE</div><h2 id="controls-title">配置使用需求</h2><p class="sub">输入预测值，不会创建真实订单。</p>
+<div class="field"><label for="calls">预计月调用量</label><div class="input-row"><input id="calls" type="text" inputmode="numeric" value="58000" aria-describedby="calls-help calls-error" autocomplete="off"><span class="input-unit">次 / 月</span></div><p id="calls-error" class="error" role="alert" hidden></p><input id="slider" class="range" type="range" min="0" max="10000000" step="1000" value="58000" aria-label="月调用量滑杆"><div class="range-labels"><span>0</span><span>1,000 万次</span></div><p id="calls-help" class="helper">滑杆按千次，输入框可精确到 1 次（0–10,000,000）。</p></div>
+<fieldset><legend>最大可接受更新时间</legend><div class="options"><label class="option"><input type="radio" name="refresh" value="60" checked><span>60 分钟</span></label><label class="option"><input type="radio" name="refresh" value="10"><span>10 分钟</span></label><label class="option"><input type="radio" name="refresh" value="1"><span>1 分钟</span></label></div><p class="helper">更新时间越短，数据越新；更快的套餐也满足需求。</p></fieldset>
+<fieldset><legend>计费周期</legend><div class="options"><label class="option"><input type="radio" name="billing" value="monthly" checked><span>月付</span></label><label class="option"><input type="radio" name="billing" value="annual"><span>年付 · 基础费 8 折</span></label></div></fieldset>
+<button id="reset" class="text-button" type="button">恢复默认配置</button></section>
+<section class="panel result" aria-labelledby="result-title"><div class="result-top"><div><div class="eyebrow">02 / RECOMMENDATION</div><h2 id="result-title">推荐方案</h2></div><span id="recommendBadge" class="pill">最低预计总价</span></div><p id="summary" class="sub"></p>
+<div id="validQuote"><div id="planName" style="font-weight:800;font-size:19px;color:var(--teal)"></div><div id="total" class="pricevalue" aria-live="polite"></div><div id="period" class="priceunit"></div>
+<div class="metrics"><div class="metric"><span id="baseLabel"></span><strong id="base"></strong></div><div class="metric"><span id="overLabel"></span><strong id="over"></strong></div><div class="metric wide"><span>预计月用量 / 超额</span><strong id="usage"></strong></div></div></div>
+<div id="invalidQuote" class="empty-state" hidden><strong>暂无可用报价</strong><p>请修正月调用量后重新试算。</p></div><p id="billingNotice" class="notice"></p><div class="actions"><button id="download" class="btn" type="button">下载报价 TXT</button><button id="print" class="btn secondary" type="button">打印报价</button></div><p id="actionStatus" class="sr-only" role="status"></p></section>
+</div>
+<div class="section-header"><div><div class="eyebrow">03 / COMPARE</div><h2>套餐对比</h2><p id="compareSubtitle">同一预测用量与周期，比较预计总支出。</p></div><span class="badge" style="color:#56717a;border-color:#c0d0d1">三档海况 API</span></div>
+<div id="cards" class="grid-cards" aria-label="套餐对比"></div>
+<div class="foot"><span><strong>潮汐线</strong> · 原创虚构品牌；所有费率仅用于演示。</span><span>年付超额根据相同预测月用量估算；不含税或附加费。</span></div>
+</main>
+<script id="tariff-data" type="application/json">{"version":"1.0","currency":"CNY","billing":{"annualBaseDiscountPercent":20,"overageBlockCalls":1000,"maxCalls":10000000,"refreshOptionsMinutes":[60,10,1]},"plans":[{"id":"shore","name":"近岸","tagline":"基础海况 · 小团队","refreshMinutes":60,"baseCents":9900,"includedCalls":12000,"overageBlockCents":320,"order":0},{"id":"bay","name":"海湾","tagline":"运营应用 · 多站点","refreshMinutes":10,"baseCents":24900,"includedCalls":100000,"overageBlockCents":96,"order":1},{"id":"ocean","name":"远洋","tagline":"高频监测 · 实时业务","refreshMinutes":1,"baseCents":69900,"includedCalls":500000,"overageBlockCents":60,"order":2}]}</script>
+<script>
+'use strict';
+const tariff=JSON.parse(document.getElementById('tariff-data').textContent);
+const $=id=>document.getElementById(id);
+const num=n=>new Intl.NumberFormat('zh-CN').format(n);
+const money=cents=>'¥'+(cents/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const callsInput=$('calls'), slider=$('slider');
+const selected=name=>document.querySelector('input[name="'+name+'"]:checked').value;
+function parseCalls(raw){
+  if(!/^\d+$/.test(raw)) return null;
+  const n=Number(raw);return Number.isSafeInteger(n)&&n>=0&&n<=tariff.billing.maxCalls?n:null;
+}
+function quote(plan,calls,refresh,billing){
+  const extra=Math.max(0,calls-plan.includedCalls);
+  const blocks=Math.ceil(extra/tariff.billing.overageBlockCalls);
+  const monthlyOver=blocks*plan.overageBlockCents;
+  const base=billing==='annual'?plan.baseCents*12*(100-tariff.billing.annualBaseDiscountPercent)/100:plan.baseCents;
+  const over=billing==='annual'?monthlyOver*12:monthlyOver;
+  return {plan,eligible:plan.refreshMinutes<=refresh,extra,blocks,base,over,total:base+over};
+}
+function calculate(calls,refresh,billing){
+  const quotes=tariff.plans.map(p=>quote(p,calls,refresh,billing));
+  const recommended=quotes.filter(q=>q.eligible).sort((a,b)=>a.total-b.total||a.plan.order-b.plan.order)[0]||null;
+  return {calls,refresh,billing,quotes,recommended};
+}
+function labelBilling(billing){return billing==='annual'?'年付':'月付'}
+function makeCard(p,q,state){
+  const eligible=p.refreshMinutes<=state.refresh;
+  const isBest=q&&state.recommended&&q.plan.id===state.recommended.plan.id;
+  const card=document.createElement('article');
+  card.className='plan'+(isBest?' recommended':'')+(!eligible?' off':'');
+  card.dataset.plan=p.id;
+  const pill=isBest?'推荐':eligible?'符合时效':'时效不符';
+  const price=q?money(q.total):'—';
+  const period=q?(state.billing==='annual'?'预计全年总费用':'预计月费用'):'待有效输入';
+  card.innerHTML='<div class="plan-top"><h3>'+p.name+'</h3><span class="pill'+(!eligible?' off':'')+'">'+pill+'</span></div><p class="sub">'+p.tagline+'</p><div class="plan-price" data-field="total">'+price+'</div><div class="plan-label">'+period+'</div><dl><div><dt>数据更新时间</dt><dd>'+p.refreshMinutes+' 分钟</dd></div><div><dt>月包含用量</dt><dd>'+num(p.includedCalls)+' 次</dd></div><div><dt>基础月费</dt><dd>'+money(p.baseCents)+'</dd></div><div><dt>超额 / 千次</dt><dd>'+money(p.overageBlockCents)+'</dd></div>'+(q?'<div><dt>'+(state.billing==='annual'?'基础预付':'基础费')+'</dt><dd>'+money(q.base)+'</dd></div><div><dt>'+(state.billing==='annual'?'预计全年超额费':'超额费')+'</dt><dd>'+money(q.over)+'</dd></div>':'')+'</dl><p class="plan-note">'+(!eligible?'更新时间 '+p.refreshMinutes+' 分钟，超过 '+state.refresh+' 分钟上限；仅供参考，不参与推荐。':q?'超额 '+num(q.extra)+' 次，按 '+num(q.blocks)+' 个千次块计费。':'输入有效调用量后计算费用。')+'</p>';
+  return card;
+}
+let current=null;
+function render(){
+  const refresh=Number(selected('refresh')), billing=selected('billing'), calls=parseCalls(callsInput.value);
+  const invalid=calls===null;
+  $('calls-error').hidden=!invalid;
+  $('calls-error').textContent=invalid?'请输入 0–10,000,000 的十进制整数（可用滑杆重新选择）。':'';
+  callsInput.setAttribute('aria-invalid',String(invalid));
+  $('download').disabled=invalid;$('print').disabled=invalid;
+  $('validQuote').hidden=invalid;$('invalidQuote').hidden=!invalid;
+  $('recommendBadge').hidden=invalid;$('summary').textContent=invalid?'输入未通过校验。':num(calls)+' 次 / 月 · '+refresh+' 分钟内更新 · '+labelBilling(billing);
+  $('billingNotice').textContent=billing==='annual'?'年付基础费为 12 个月基础费的 80%；预计全年超额费＝预计月超额费 × 12，实际按用量发生。':'月费＝基础月费＋整千次超额费；不足千次按一块计算。';
+  $('actionStatus').textContent='';
+  if(!invalid){
+    current=calculate(calls,refresh,billing); slider.value=String(Math.min(tariff.billing.maxCalls,Math.round(calls/1000)*1000));
+    const q=current.recommended;
+    $('planName').textContent=q.plan.name+' · '+q.plan.refreshMinutes+' 分钟更新';
+    $('total').textContent=money(q.total); $('period').textContent=billing==='annual'?'预计全年总费用（基础预付 + 预计超额）':'预计月费用';
+    $('baseLabel').textContent=billing==='annual'?'年基础预付（8 折）':'基础月费';
+    $('overLabel').textContent=billing==='annual'?'预计全年超额费':'预计月超额费';
+    $('base').textContent=money(q.base);$('over').textContent=money(q.over);
+    $('usage').textContent=num(calls)+' / 超额 '+num(q.extra)+' 次 · '+num(q.blocks)+' 个计费块';
+  }else{
+    current=null; for(const el of ['planName','total','period','base','over','usage']) $(el).textContent='';
+  }
+  const state=current||{refresh,billing,quotes:[],recommended:null};
+  $('cards').replaceChildren(...tariff.plans.map((p,i)=>makeCard(p,state.quotes[i],state)));
+}
+function makeText(state){
+  const q=state.recommended;
+  return ['潮汐线 · 海况 API 模拟报价','预计月调用量：'+num(state.calls)+' 次','最大可接受更新时间：'+state.refresh+' 分钟','计费周期：'+labelBilling(state.billing),'推荐：'+q.plan.name+' '+money(q.total)+(state.billing==='annual'?' / 年（预计）':' / 月（预计）'),'基础'+(state.billing==='annual'?'预付':'费')+'：'+money(q.base),'预计'+(state.billing==='annual'?'全年':'月')+'超额费：'+money(q.over),'','套餐对比：',...state.quotes.map(p=>p.plan.name+'｜'+(p.eligible?'符合时效':'时效不符，仅供参考')+'｜基础 '+money(p.base)+'｜预计超额 '+money(p.over)+'｜预计总费用 '+money(p.total)+'｜'+num(p.blocks)+' 个超额块 / 月'),'','按整千次计费；年付仅基础费 8 折，超额预计 12 个月。所有费率为模拟，不产生真实订单。'].join('\n');
+}
+callsInput.addEventListener('input',render);
+slider.addEventListener('input',()=>{callsInput.value=slider.value;render()});
+document.querySelectorAll('input[type="radio"]').forEach(x=>x.addEventListener('change',render));
+$('reset').addEventListener('click',()=>{callsInput.value='58000';document.querySelector('input[name="refresh"][value="60"]').checked=true;document.querySelector('input[name="billing"][value="monthly"]').checked=true;render();callsInput.focus()});
+$('download').addEventListener('click',()=>{if(!current)return;const url=URL.createObjectURL(new Blob(['\ufeff'+makeText(current)],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='潮汐线-模拟报价.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);$('actionStatus').textContent='已生成 TXT 报价文件。'});
+$('print').addEventListener('click',()=>{if(current)window.print()});
+render();
+</script>
+</body></html>
